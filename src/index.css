@@ -1,0 +1,125 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 225 15% 8%;
+    --foreground: 40 20% 92%;
+
+    --card: 225 12% 12%;
+    --card-foreground: 40 20% 92%;
+
+    --popover: 225 12% 14%;
+    --popover-foreground: 40 20% 92%;
+
+    --primary: 36 90% 55%;
+    --primary-foreground: 225 15% 8%;
+
+    --secondary: 225 10% 18%;
+    --secondary-foreground: 40 15% 80%;
+
+    --muted: 225 10% 15%;
+    --muted-foreground: 220 10% 50%;
+
+    --accent: 36 70% 45%;
+    --accent-foreground: 225 15% 8%;
+
+    --destructive: 0 72% 55%;
+    --destructive-foreground: 40 20% 95%;
+
+    --border: 225 10% 18%;
+    --input: 225 10% 20%;
+    --ring: 36 90% 55%;
+
+    --radius: 0.75rem;
+
+    --success: 150 60% 45%;
+    --success-foreground: 150 60% 95%;
+    --warning: 36 90% 55%;
+    --info: 210 70% 55%;
+
+    --sidebar-background: 225 12% 10%;
+    --sidebar-foreground: 40 15% 75%;
+    --sidebar-primary: 36 90% 55%;
+    --sidebar-primary-foreground: 225 15% 8%;
+    --sidebar-accent: 225 10% 15%;
+    --sidebar-accent-foreground: 40 20% 92%;
+    --sidebar-border: 225 10% 16%;
+    --sidebar-ring: 36 90% 55%;
+
+    --gradient-primary: linear-gradient(135deg, hsl(36, 90%, 55%), hsl(28, 95%, 50%));
+    --gradient-card: linear-gradient(145deg, hsl(225, 12%, 13%), hsl(225, 12%, 10%));
+    --gradient-glow: radial-gradient(ellipse at top, hsl(36, 90%, 55%, 0.08), transparent 60%);
+    --shadow-glow: 0 0 30px -5px hsl(36, 90%, 55%, 0.15);
+    --shadow-card: 0 4px 24px -4px hsl(225, 15%, 4%, 0.5);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-muted rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-muted-foreground/30;
+  }
+}
+
+@layer utilities {
+  .glass-card {
+    @apply bg-card/80 backdrop-blur-xl border border-border/50 rounded-xl;
+    box-shadow: var(--shadow-card);
+  }
+
+  .glass-card-hover {
+    @apply glass-card transition-all duration-300;
+  }
+
+  .glass-card-hover:hover {
+    @apply border-primary/30;
+    box-shadow: var(--shadow-glow);
+  }
+
+  .gradient-text {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .glow-effect {
+    box-shadow: var(--shadow-glow);
+  }
+
+  .ambient-glow {
+    background: var(--gradient-glow);
+  }
+
+  .stat-ring {
+    @apply rounded-full;
+    background: conic-gradient(
+      hsl(var(--primary)) var(--progress, 0%),
+      hsl(var(--muted)) var(--progress, 0%)
+    );
+  }
+}
